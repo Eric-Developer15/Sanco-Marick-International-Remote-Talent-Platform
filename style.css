@@ -1,0 +1,124 @@
+/* =============================
+   LAKE WAVES BACKGROUND
+============================= */
+
+.wave-1,
+.wave-2,
+.wave-3 {
+  background-repeat: repeat-x;
+  background-size: 1200px 100%;
+  position: absolute;
+}
+
+/* Wave SVG background */
+.wave-1 {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 100'%3E%3Cpath fill='%233b82f6' d='M0 50 Q150 20 300 50 T600 50 T900 50 T1200 50 V100 H0 Z'/%3E%3C/svg%3E");
+  animation: lakeMove 30s linear infinite;
+}
+
+.wave-2 {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 100'%3E%3Cpath fill='%232563eb' d='M0 60 Q150 30 300 60 T600 60 T900 60 T1200 60 V100 H0 Z'/%3E%3C/svg%3E");
+  animation: lakeMoveReverse 22s linear infinite;
+}
+
+.wave-3 {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 100'%3E%3Cpath fill='%231e40af' d='M0 70 Q150 50 300 70 T600 70 T900 70 T1200 70 V100 H0 Z'/%3E%3C/svg%3E");
+  animation: lakeMove 18s linear infinite;
+}
+
+/* Movement */
+@keyframes lakeMove {
+  from { transform: translateX(0); }
+  to { transform: translateX(-1200px); }
+}
+
+@keyframes lakeMoveReverse {
+  from { transform: translateX(-1200px); }
+  to { transform: translateX(0); }
+}
+
+
+/* ================= DARK MODE FIX (GLOBAL) ================= */
+
+/* Base */
+body {
+  background-color: #f3f4f6;
+  color: #1f2937;
+}
+
+body.dark {
+  background-color: #020617;
+  color: #e5e7eb;
+}
+
+/* Sections */
+body.dark section {
+  background-color: rgba(2, 6, 23, 0.85) !important;
+  color: #e5e7eb;
+}
+
+/* Cards */
+body.dark .bg-white {
+  background-color: #0f172a !important;
+  color: #e5e7eb !important;
+}
+
+/* Navbar */
+body.dark nav {
+  background-color: rgba(2, 6, 23, 0.9) !important;
+}
+
+/* Inputs & Forms */
+body.dark input,
+body.dark textarea,
+body.dark select {
+  background-color: #020617;
+  color: #e5e7eb;
+  border-color: #334155;
+}
+
+body.dark input::placeholder,
+body.dark textarea::placeholder {
+  color: #94a3b8;
+}
+
+/* Buttons */
+body.dark button {
+  background-color: #1e293b;
+  color: #e5e7eb;
+}
+
+/* Icons */
+body.dark i {
+  color: #60a5fa;
+}
+
+/* Footer text */
+body.dark footer {
+  background-color: #020617;
+  color: #e5e7eb;
+}
+
+
+/* Text Gradient Animation */
+@keyframes text-slide {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.animate-text-slide {
+  background-size: 200% 200%;
+  animation: text-slide 5s linear infinite;
+}
+
+/* Icon Bounce is already provided by Tailwind's animate-bounce */
+
+
+
+
+.logo:hover .logo-text {
+  transform: scale(1.1);
+  transition: transform 0.3s ease;
+}
+
